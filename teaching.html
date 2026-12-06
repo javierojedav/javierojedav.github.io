@@ -123,6 +123,7 @@ footer a{color:rgba(255,255,255,.4);}
   .page-header{padding:3rem 1.2rem 2rem;}
 }
 </style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -130,9 +131,11 @@ footer a{color:rgba(255,255,255,.4);}
   <a class="nav-brand" href="index.html">Javier <span class="r">Ojeda</span></a>
   <ul class="nav-links">
     <li><a href="index.html#publications">Publications</a></li>
-    <li><a href="conferences.html">Communications</a></li>
+    <li><a href="communications.html">Communications</a></li>
     <li><a href="teaching.html" class="active">Teaching</a></li>
     <li><a href="outreach.html">Outreach</a></li>
+    <li><a href="docs/CV_OJEDA_short.pdf" target="_blank" class="nav-cv">Short CV ↗</a></li>
+    <li><a href="index.html#contact" class="nav-contact">Contact</a></li>
     <!--<li><a href="index.html#research">Research</a></li>
     <li><a href="index.html#consulting">Consulting</a></li>
     <li><a href="docs/CV_OJEDA_short.pdf">CV ↗</a></li>-->
@@ -144,12 +147,12 @@ footer a{color:rgba(255,255,255,.4);}
   <div class="page-header-inner">
     <p class="page-eyebrow">Formación universitaria</p>
     <h1>Teaching &amp; <span class="r">Advising</span></h1>
-    <p>Over 10 years of university teaching at all levels — undergraduate, graduate, postgraduate diplomas — across Earth sciences, geophysics, seismology, civil engineering, and geography programs.</p>
+    <p>Over <span data-since="2014-08">10</span> years of university teaching at all levels — undergraduate, graduate, postgraduate diplomas — across Earth sciences, geophysics, seismology, civil engineering, and geography programs.</p>
     <div class="header-stats">
-      <div class="hs-item"><div class="hs-val">10+</div><div class="hs-label">Years teaching</div></div>
-      <div class="hs-item"><div class="hs-val">15+</div><div class="hs-label">Courses taught</div></div>
-      <div class="hs-item"><div class="hs-val">8</div><div class="hs-label">Students mentored</div></div>
-      <div class="hs-item"><div class="hs-val">3</div><div class="hs-label">School projects advised</div></div>
+      <div class="hs-item"><div class="hs-val" data-since="2014-08" data-suffix="+">10+</div><div class="hs-label">Years teaching</div></div>
+      <div class="hs-item"><div class="hs-val" data-auto="courses">15+</div><div class="hs-label">Courses taught</div></div>
+      <div class="hs-item"><div class="hs-val" data-auto="students">8</div><div class="hs-label">Students mentored</div></div>
+      <div class="hs-item"><div class="hs-val" data-auto="school-projects">3</div><div class="hs-label">School projects advised</div></div>
     </div>
   </div>
 </div>
@@ -179,7 +182,7 @@ footer a{color:rgba(255,255,255,.4);}
       </div>
       <div class="course-list">
 
-        <div class="course-item">
+        <div class="course-item" data-course>
           <div>
             <div class="course-name">Mecánica de Terremotos y Fallas Geológicas</div>
             <div class="course-code">Earthquake and Fault Mechanics</div>
@@ -189,7 +192,7 @@ footer a{color:rgba(255,255,255,.4);}
           <div class="course-year">2026</div>
         </div>
 
-        <div class="course-item">
+        <div class="course-item" data-course>
           <div>
             <div class="course-name">Seminario de Proyecto de Tesis</div>
             <div class="course-code">Thesis Proposal Seminar</div>
@@ -199,7 +202,7 @@ footer a{color:rgba(255,255,255,.4);}
           <div class="course-year">2026</div>
         </div>        
 
-        <div class="course-item">
+        <div class="course-item" data-course>
           <div>
             <div class="course-name">Geofísica</div>
             <div class="course-code">Geophysics</div>
@@ -209,7 +212,7 @@ footer a{color:rgba(255,255,255,.4);}
           <div class="course-year">2026</div>
         </div>               
 
-        <div class="course-item">
+        <div class="course-item" data-course>
           <div>
             <div class="course-name">Evaluación de Riesgos Naturales</div>
             <div class="course-code">Natural Hazards Assessment</div>
@@ -219,7 +222,7 @@ footer a{color:rgba(255,255,255,.4);}
           <div class="course-year">2025, 2026</div>
         </div>
 
-        <div class="course-item">
+        <div class="course-item" data-course>
           <div>
             <div class="course-name">Sismología Aplicada a la Ingeniería</div>
             <div class="course-code">Applied Seismology to Engineering</div>
@@ -229,7 +232,7 @@ footer a{color:rgba(255,255,255,.4);}
           <div class="course-year">2025, 2026</div>
         </div>
 
-        <div class="course-item">
+        <div class="course-item" data-course>
           <div>
             <div class="course-name">Geomática</div>
             <div class="course-code">Geomatics</div>
@@ -239,7 +242,7 @@ footer a{color:rgba(255,255,255,.4);}
           <div class="course-year">2025, 2026</div>
         </div>
       
-        <div class="course-item">
+        <div class="course-item" data-course>
           <div>
             <div class="course-name">Diseño Sismorresistente</div>
             <div class="course-code">Earthquake-Resistant Design</div>
@@ -249,7 +252,7 @@ footer a{color:rgba(255,255,255,.4);}
           <div class="course-year">2025</div>
         </div>
 
-        <div class="course-item">
+        <div class="course-item" data-course>
           <div>
             <div class="course-name">Sismología Aplicada</div>
             <div class="course-code">Applied Seismology — Postgraduate Diploma</div>
@@ -277,10 +280,10 @@ footer a{color:rgba(255,255,255,.4);}
         <div class="inst-period">2023</div>
       </div>
       <div class="course-list">
-        <div class="course-item">
+        <div class="course-item" data-course>
           <div>
-            <div class="course-name">GF7001: Jornada de Postgrado en Geofísica</div>
-            <div class="course-code">Postgraduate Geophysics Workshop</div>
+            <div class="course-name">Jornada de Postgrado en Geofísica</div>
+            <div class="course-code">Postgraduate Geophysics Workshop (GF7001)</div>
             <div class="course-desc">Graduate-level course (81 hrs) for the Master's degree in Geophysics. Full semester lecturer responsible for planning and teaching the annual postgraduate workshop.</div>
             <span class="badge badge-grad">Graduate</span>
           </div>
@@ -289,7 +292,6 @@ footer a{color:rgba(255,255,255,.4);}
       </div>
     </div>
 
-    <!-- TA PhD period -->
     <div class="inst-block">
       <div class="inst-header">
         <div class="inst-name">🎓 Teaching Assistant</div>
@@ -297,80 +299,80 @@ footer a{color:rgba(255,255,255,.4);}
       </div>
       <div class="course-list">
 
-        <div class="course-item">
+        <div class="course-item" data-course>
           <div>
-            <div class="course-name">DPDGF00001: Diploma de Postítulo en Sismología</div>
-            <div class="course-code">Seismology Graduate Diploma</div>
+            <div class="course-name">Diploma de Postítulo en Sismología</div>
+            <div class="course-code">Seismology Graduate Diploma (DPDGF00001)</div>
             <div class="course-desc">Postgraduate diploma for professionals across Latin America and the Caribbean (engineers, geologists). Class manager: S. Ruiz.</div>
             <span class="badge badge-postit">Diploma</span><span class="badge badge-ta">TA</span>
           </div>
           <div class="course-year">2016, 2017, 2018, 2020, 2021, 2022</div>
         </div>
 
-
-        <div class="course-item">
+        <div class="course-item" data-course>
           <div>
-            <div class="course-name">GF731: Sismología Teórica I</div>
-            <div class="course-code">Theoretical Seismology I</div>
+            <div class="course-name">Sismología Teórica I</div>
+            <div class="course-code">Theoretical Seismology (GF731)</div>
             <div class="course-desc">Graduate-level course for M2 students. Lecturers: S. Ruiz and R. Madariaga. Topics: seismic wave theory, focal mechanisms, source models.</div>
             <span class="badge badge-grad">Graduate</span><span class="badge badge-ta">TA</span>
           </div>
           <div class="course-year">2020, 2021, 2023, 2024</div>
         </div>
 
-        <div class="course-item">
+        <div class="course-item" data-course>
           <div>
-            <div class="course-name">GF5018: GNSS y su Aplicación al Estudio de Terremotos</div>
-            <div class="course-code">GNSS and its applications to earthquake research</div>
+            <div class="course-name">GNSS y su Aplicación al Estudio de Terremotos</div>
+            <div class="course-code">GNSS and its applications to earthquake research (GF5018)</div>
             <div class="course-desc">Graduate-level course for M2 students. Lecturers: J.C. Báez, F. Leyton and S. Ruiz.</div>
             <span class="badge badge-grad">Graduate</span><span class="badge badge-ta">TA</span>
           </div>
           <div class="course-year">2021</div>
         </div>
 
-        <div class="course-item">
+        <div class="course-item" data-course>
           <div>
-            <div class="course-name">GF5012: Terremotos en Chile</div>
-            <div class="course-code">Earthquakes in Chile</div>
+            <div class="course-name">Terremotos en Chile</div>
+            <div class="course-code">Earthquakes in Chile (GF5012)</div>
             <div class="course-desc">Graduate-level course for M1 students. Lecturer: S. Ruiz.</div>
             <span class="badge badge-grad">Graduate</span><span class="badge badge-ta">TA</span>
           </div>
           <div class="course-year">2017, 2018</div>
         </div>
 
-        <div class="course-item">
+        <div class="course-item" data-course>
           <div>
-            <div class="course-name">GF4101: Sismología Aplicada</div>
-            <div class="course-code">Applied Seismology</div>
+            <div class="course-name">Sismología Aplicada</div>
+            <div class="course-code">Applied Seismology (GF4101)</div>
             <div class="course-desc">Undergraduate-level course for L3 students. Lecturers: S. Ruiz &amp; F. Leyton.</div>
             <span class="badge badge-ug">Undergraduate</span><span class="badge badge-ta">TA</span>
           </div>
           <div class="course-year">2017, 2018, 2022, 2023</div>
         </div>
 
-        <div class="course-item">
+        <div class="course-item" data-course>
           <div>
-            <div class="course-name">GF4001: Sismología</div>
-            <div class="course-code">Seismology</div>
+            <div class="course-name">Sismología</div>
+            <div class="course-code">Seismology (GF4001)</div>
             <div class="course-desc">Undergraduate-level course for L3 students. Lecturer: S. Ruiz.</div>
             <span class="badge badge-ug">Undergraduate</span><span class="badge badge-ta">TA</span>
           </div>
           <div class="course-year">2015, 2016, 2017, 2018, 2020, 2021</div>
         </div>
 
-        <div class="course-item">
+        <div class="course-item" data-course>
           <div>
-            <div class="course-name">GF3101: Introducción a la Meteorología y Oceanografía</div>
+            <div class="course-name">Introducción a la Meteorología y Oceanografía</div>
+            <div class="course-code">Introduction to Meteorology and Oceanography (GF3101)</div>
             <div class="course-desc">Undergraduate-level course for L3 students. Lecturer: R. Garreaud.</div>
             <span class="badge badge-ug">Undergraduate</span><span class="badge badge-ta">TA</span>
           </div>
           <div class="course-year">2015</div>
         </div>
 
-        <div class="course-item">
+        <div class="course-item" data-course>
           <div>
-            <div class="course-name">MA2601: Ecuaciones Diferenciales Ordinarias</div>
-            <div class="course-code">Ordinary Differential Equations</div>
+            <div class="course-name">Ecuaciones Diferenciales Ordinarias</div>
+            <div class="course-code">Ordinary Differential Equations (MA2601)</div>
             <div class="course-desc">Undergraduate-level course for L2 students. Lecturer: E. Topp.</div>
             <span class="badge badge-ug">Undergraduate</span><span class="badge badge-ta">Reviewer</span>
           </div>
@@ -378,37 +380,6 @@ footer a{color:rgba(255,255,255,.4);}
         </div>
 
 
-      </div>
-    </div>
-
-    <!-- Additional teaching -->
-    <div class="inst-block">
-      <div class="inst-header">
-        <div class="inst-name">📐 Additional Teaching Experience</div>
-        <div class="inst-period">2013 – 2020</div>
-      </div>
-      <div class="course-list">
-        <div class="course-item">
-          <div>
-            <div class="course-name">Mathematics — Universidad Abierta de Recoleta</div>
-            <div class="course-desc">Preparation course for undergraduate studies.</div>
-          </div>
-          <div class="course-year">2020</div>
-        </div>
-        <div class="course-item">
-          <div>
-            <div class="course-name">Mathematics — Internado Nacional Barros Arana</div>
-            <div class="course-desc">Induction program for new students.</div>
-          </div>
-          <div class="course-year">2014</div>
-        </div>
-        <div class="course-item">
-          <div>
-            <div class="course-name">Mathematics &amp; Physics — Internado Nacional Barros Arana</div>
-            <div class="course-desc">AEI comprehensive school support program.</div>
-          </div>
-          <div class="course-year">2013, 2014</div>
-        </div>
       </div>
     </div>
 
@@ -535,7 +506,7 @@ footer a{color:rgba(255,255,255,.4);}
     <h2>Graduate Program Participation</h2>
     <div class="two-col">
       <div>
-        <h3 style="font-size:1rem;margin-bottom:.8rem;">🏛️ Universidad de Concepción <span style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--text3);font-weight:400;margin-left:.5rem;">since Jul 2025</span></h3>
+        <h3 style="font-size:1rem;margin-bottom:.8rem;">🏛️ Universidad de Concepción <span style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--text3);font-weight:400;margin-left:.5rem;"></span></h3>
         <div class="course-list">
           <div class="course-item">
             <div>
@@ -561,7 +532,7 @@ footer a{color:rgba(255,255,255,.4);}
         </div>
       </div>
       <div>
-        <h3 style="font-size:1rem;margin-bottom:.8rem;">🏛️ Universidad de Chile <span style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--text3);font-weight:400;margin-left:.5rem;">2014 – 2024</span></h3>
+        <h3 style="font-size:1rem;margin-bottom:.8rem;">🏛️ Universidad de Chile <span style="font-family:'DM Mono',monospace;font-size:.72rem;color:var(--text3);font-weight:400;margin-left:.5rem;"></span></h3>
         <div class="course-list">
           <div class="course-item">
             <div>
@@ -611,6 +582,7 @@ footer a{color:rgba(255,255,255,.4);}
 
 <footer>© 2026 Javier Alejandro Ojeda Vargas · <a href="index.html">javierojedav.github.io</a> · Updated May 2026</footer>
 
+<script src="assets/site.js"></script>
 <script>
 const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), {threshold:.06});
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));

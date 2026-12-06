@@ -107,7 +107,7 @@ h2{font-family:'DM Serif Display',serif;font-size:1.85rem;letter-spacing:-.02em;
 .pub-links{display:flex;gap:.4rem;margin-top:.5rem;flex-wrap:wrap;}
 .pub-link{font-size:.72rem;padding:2px 8px;border-radius:4px;border:none;font-family:'DM Mono',monospace;transition:opacity .2s;}
 .pub-link:hover{opacity:.72;}
-.badge{display:inline-block;font-size:.68rem;padding:2px 7px;border-radius:4px;font-weight:500;margin-left:.4rem;vertical-align:middle;}
+.badge{display:inline-block;font-size:.48rem;padding:2px 7px;border-radius:4px;font-weight:500;margin-left:.4rem;vertical-align:middle;}
 
 /* TALKS */
 .talks-list{display:flex;flex-direction:column;gap:.85rem;}
@@ -160,6 +160,7 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
   section{padding:3rem 1.2rem;}
 }
 </style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -167,9 +168,11 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
   <a class="nav-brand" href="index.html">Javier <span class="r">Ojeda</span></a>
   <ul class="nav-links">
     <li><a href="#publications">Publications</a></li>
-    <li><a href="conferences.html">Communications</a></li>
+    <li><a href="communications.html">Communications</a></li>
     <li><a href="teaching.html">Teaching</a></li>
     <li><a href="outreach.html">Outreach</a></li>
+    <li><a href="docs/CV_OJEDA_short.pdf" target="_blank" class="nav-cv">Short CV ↗</a></li>
+    <li><a href="#contact" class="nav-contact">Contact</a></li>
     <!--<li><a href="#research">Research</a></li>
     <li><a href="#consulting">Consulting</a></li>
     <li><a href="docs/CV_OJEDA_short.pdf">CV ↗</a></li>-->
@@ -180,7 +183,7 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
 <header>
   <div class="hero">
     <div>
-      <p class="hero-eyebrow">Assistant Professor · Department of Earth Sciences · DCT-FCQ · Universidad de Concepción</p>
+      <p class="hero-eyebrow">Assistant Professor · Universidad de Concepción</p>
       <h1>Javier<span class="r"> Ojeda Vargas</span></h1>
       <h2><span class="r">Ph.D. in Earth Sciences</span></h2>
       <p class="hero-desc">
@@ -190,8 +193,9 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
         for society.
       </p>
       <div class="hero-cta">
+        <a href="#research" class="btn btn-primary">Research areas</a>
         <a href="#publications" class="btn btn-primary">Publications</a>
-        <a href="docs/CV_OJEDA_short.pdf" target="_blank" class="btn btn-outline">Short CV ↗</a>
+        <a href="#consulting" class="btn btn-primary">Consulting</a>
       </div>
       <!-- Academic profile links with brand colors -->
       <div class="profile-links">
@@ -220,24 +224,24 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
 <!-- METRICS -->
 <div class="metrics-strip">
   <div class="metrics-inner" id="metrics-grid">
-    <div><div class="mv" id="m-wos">14</div><div class="ml">WoS Papers</div></div>
-    <div class="ms"><div class="mv" id="m-cit">350</div><div class="ml">Citations (WoS)</div></div>
-    <div class="ms"><div class="mv" id="m-h">8</div><div class="ml">h-index (WoS)</div></div>
+    <div><div class="mv" id="m-wos" data-metric="wos_papers">14</div><div class="ml">WoS Papers</div></div>
+    <div class="ms"><div class="mv" id="m-cit" data-metric="wos_citations">360</div><div class="ml">Citations (WoS)</div></div>
+    <div class="ms"><div class="mv" id="m-h" data-metric="wos_h_index">9</div><div class="ml">h-index (WoS)</div></div>
     <div class="ms"><div class="mv">41.95</div><div class="ml">ANID Score (Earth Sciences)</div></div>
-    <div class="ms"><div class="mv">45+</div><div class="ml">Conference Presentations</div></div>
-    <div class="ms"><div class="mv">4+</div><div class="ml">Yrs. Consulting</div></div>
-    <div class="ms"><div class="mv">10+</div><div class="ml">Yrs. Teaching</div></div>
+    <div class="ms"><div class="mv" data-auto="conf-total-ext">91</div><div class="ml"><a href="communications.html">Conference Presentations</a></div></div>
+    <div class="ms"><div class="mv" data-since="2021-11" data-suffix="+">4+</div><div class="ml">Yrs. Consulting</div></div>
+    <div class="ms"><div class="mv" data-since="2014-08" data-suffix="+">10+</div><div class="ml">Yrs. Teaching</div></div>
     <!--<div class="ms"><div class="mv" id="m-rev">7</div><div class="ml">Under Review</div></div>-->
     <!--<div class="ms"><div class="mv">6</div><div class="ml">International Research Visits</div></div>-->
     <!--<div class="ms"><div class="mv">73%</div><div class="ml">Intl. Collab.</div></div>-->
   </div>
-  <p class="metrics-note">Stats partially retrieved from public profiles. Last updated: October 2026</p> 
+  <p class="metrics-note">Stats partially retrieved from public profiles (<a href="https://www.webofscience.com/wos/author/record/862622" target="_blank">Web of Science</a>). Last updated: <span data-metric="updated_label">6 Dec 2026</span></p> 
 </div>
 
 <!-- <span id="metrics-updated">—</span> -->
 
 <!-- RESEARCH -->
-<section id="research">
+<section id="research" class="white-cards">
   <div class="section-inner reveal">
     <p class="section-label">What I work on</p>
     <h2>Research Areas</h2>
@@ -251,19 +255,19 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
         <h3>Seismic Hazard Assessment</h3>
         <p>Probabilistic and scenario-based hazard analysis for civil and mining engineering: design spectra, spectral matching, desaggregation, and tailings dam safety under megathrust and large inslab scenarios.</p>
       </div>
-      <div class="rc priority2">
+      <div class="rc priority">
         <h3>Seismo-Geodesy</h3>
         <p>Combining GNSS and seismology to characterize coseismic and interseismic deformation. Global search of subtle short-term transient signatures compared with seismological signatures.</p>
       </div>
-      <div class="rc priority2">
+      <div class="rc priority">
         <h3>Slow Earthquakes &amp; Aseismic Slip</h3>
         <p>Detection and characterization of slow slip events, seismic swarms, and transient deformation using continuous GNSS time series — from regional to global scales.</p>
       </div>
-      <div class="rc priority3">
+      <div class="rc priority">
         <h3>Active Tectonics</h3>
         <p>Fault characterization, subduction segmentation, and deformation kinematics. Marine seismology at the Chile Triple Junction; Coulomb stress interactions.</p>
       </div>
-      <div class="rc priority3">
+      <div class="rc priority">
         <h3>Seismic Noise &amp; Environmental Signatures</h3>
         <p>Ambient noise monitoring for urban mobility (COVID-19), site characterization (ORSCA network in Concepción), and environmental change detection.</p>
       </div>
@@ -304,12 +308,13 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
             <h3>Researcher</h3>
             <p>Programa de Riesgo Sísmico, Universidad de Chile</p>
           </div>
+          <!-- Earlier positions (hidden on request; still in the CV)
           <div class="ti">
             <div class="td"></div>
             <div class="date">Mar 2020 – Dec 2024</div>
             <h3>Doctoral Researcher</h3>
             <p>Institut de Physique du Globe de Paris, Université Paris Cité</p>
-            <P>Department of Geophysics & Department of Geology, Universidad de Chile</p>
+            <p>Department of Geophysics & Department of Geology, Universidad de Chile</p>
           </div>
           <div class="ti">
             <div class="td"></div>
@@ -317,6 +322,7 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
             <h3>Research Assistant</h3>
             <p>Programa de Riesgo Sísmico, Universidad de Chile</p>
           </div>
+          -->
         </div>
       </div>
       <div class="reveal">
@@ -404,22 +410,22 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
     <p class="section-label">Academic record</p>
     <h2>Publications</h2>
     <div class="pub-tabs">
-      <button class="pub-tab active" onclick="showPubs('peer',this)">Peer-Reviewed (14)</button>
-      <button class="pub-tab" onclick="showPubs('review',this)">Under Review / Submitted (6)</button>
-      <button class="pub-tab" onclick="showPubs('prep',this)">In Preparation (10)</button>
+      <button class="pub-tab active" onclick="showPubs('peer',this)">Peer-Reviewed (<span data-auto="pubs-peer">14</span>)</button>
+      <button class="pub-tab" onclick="showPubs('review',this)">Under Review / Submitted (<span data-auto="pubs-review">6</span>)</button>
+      <button class="pub-tab" onclick="showPubs('prep',this)">In Preparation (<span data-auto="pubs-prep">10</span>)</button>
       <p style="margin-top:1.2rem;font-size:.83rem;color:var(--text3);">Reviewer Service in 10+ articles submitted to Tectonophysics, AGU Earth and Space Science, Terra Nova, Seismica, Seismological Research Letters, Bulletin of the Seismological Society of America</p>
     </div>
 
     <!-- PEER REVIEWED -->
     <div class="pub-group active" id="pub-peer">
-      <div class="pub-item">
+      <div class="pub-item" data-index="ESCI · Scopus">
         <div class="pub-year">2026</div>
         <div class="pub-content">
           <div class="pub-title">Ground-Motion Intensity in Caraballeda During the 24 June 2026 Mw 7.5 Venezuela Earthquake Estimated from CCTV Video<span class="badge" style="background:var(--redbg);color:var(--red);">TSR · IF 5.3</span></div>
           <div class="pub-authors">Bustos J., Girmay N., Bravo-Haro M., Rojas R., Montemayor D., Heresi P., Miranda E., Pinto F., Montalva G., Bastías N., <strong>Ojeda J.</strong>, Paz F., Villena F., Villegas A.</div>
           <div class="pub-journal">The Seismic Record</div>
           <div class="pub-links">
-            <a href="https://doi.org/10.1785/0320260045" target="_blank" class="pub-link" style="background:var(--bluebg);color:var(--blue);">DOI ↗</a>
+            <a href="https://doi.org/10.1785/0320260045" target="_blank" class="pub-link pl-doi">DOI ↗</a>
         </div>
         </div>
       </div> 
@@ -430,7 +436,7 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
           <div class="pub-authors">Osses-Valenzuela M., Montalva G., <strong>Ojeda J.</strong>, Leyton F., Calderón S., Heresi P., Jünemann R.</div>
           <div class="pub-journal">Bulletin of the Seismological Society of America</div>
           <div class="pub-links">
-            <a href="https://doi.org/10.1785/0120250178" target="_blank" class="pub-link" style="background:var(--bluebg);color:var(--blue);">DOI ↗</a>
+            <a href="https://doi.org/10.1785/0120250178" target="_blank" class="pub-link pl-doi">DOI ↗</a>
         </div>
         </div>
       </div>
@@ -441,8 +447,8 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
           <div class="pub-authors">Montalva G., Heresi P., Jünemann R., Calderón S., Leyton F., <strong>Ojeda J.</strong>, Delgado-González Y., Bastías N., Rojas R., Avendaño D., Brule C.</div>
           <div class="pub-journal">Earthquake Spectra</div>
           <div class="pub-links">
-            <a href="https://doi.org/10.1002/esp4.70110" target="_blank" class="pub-link" style="background:var(--bluebg);color:var(--blue);">DOI ↗</a>
-            <a href="https://zenodo.org/records/18233849" target="_blank" class="pub-link" style="background:var(--bluebg);color:var(--blue);">Dataset ↗</a></div>
+            <a href="https://doi.org/10.1002/esp4.70110" target="_blank" class="pub-link pl-doi">DOI ↗</a>
+            <a href="https://zenodo.org/records/18233849" target="_blank" class="pub-link pl-pdf">Dataset ↗</a></div>
         </div>
       </div>
       <div class="pub-item">
@@ -450,10 +456,10 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
         <div class="pub-content">
           <div class="pub-title">Seismic Image of the Central to Southern Andean Subduction Zone Through Finite-Frequency Tomography<span class="badge" style="background:var(--redbg);color:var(--red);">JGR-SE · IF 4.8</span></div>
           <div class="pub-authors">Kondo Y., Obayashi M., Sugioka H., Shiobara H., Ito A., Shinohara M., Iwamori H., Kinoshita M., Miller M., Tassara C., <strong>Ojeda J.</strong></div>
-          <div class="pub-journal">Journal of Geophysical Research: Solid Earth, 129, e2024JB028844</div>
+          <div class="pub-journal">Journal of Geophysical Research: Solid Earth</div>
           <div class="pub-links">
-            <a href="https://doi.org/10.1029/2024JB028844" target="_blank" class="pub-link" style="background:var(--bluebg);color:var(--blue);">DOI ↗</a>
-            <a href="docs/Paper_2024_JGR.pdf" class="pub-link" style="background:var(--bg2);color:var(--text2);">PDF</a>
+            <a href="https://doi.org/10.1029/2024JB028844" target="_blank" class="pub-link pl-doi">DOI ↗</a>
+            <a href="docs/Paper_2024_JGR.pdf" class="pub-link pl-pdf">PDF</a>
           </div>
         </div>
       </div>
@@ -462,10 +468,10 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
         <div class="pub-content">
           <div class="pub-title">In search for the lost truth about the 1922 &amp; 1918 Atacama earthquakes in Chile<span class="badge" style="background:var(--bg2);color:var(--text2);">JSAMES · IF 1.9</span></div>
           <div class="pub-authors">Vigny C., Klein E., <strong>Ojeda J.</strong></div>
-          <div class="pub-journal">Journal of South American Earth Sciences, 143, 104983</div>
+          <div class="pub-journal">Journal of South American Earth Sciences</div>
           <div class="pub-links">
-            <a href="https://www.sciencedirect.com/science/article/abs/pii/S0895981124002050" target="_blank" class="pub-link" style="background:var(--bluebg);color:var(--blue);">DOI ↗</a>
-            <a href="docs/Paper_2024_JSAMES.pdf" class="pub-link" style="background:var(--bg2);color:var(--text2);">PDF</a>
+            <a href="https://www.sciencedirect.com/science/article/abs/pii/S0895981124002050" target="_blank" class="pub-link pl-doi">DOI ↗</a>
+            <a href="docs/Paper_2024_JSAMES.pdf" class="pub-link pl-pdf">PDF</a>
           </div>
         </div>
       </div>
@@ -474,10 +480,10 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
         <div class="pub-content">
           <div class="pub-title">Seismic and aseismic slip during the 2006 Copiapó swarm in North-Central Chile<span class="badge" style="background:var(--bg2);color:var(--text2);">JSAMES · IF 1.9</span></div>
           <div class="pub-authors"><strong>Ojeda J.</strong>, Morales-Yáñez C., Ducret G., Ruiz S., Grandin R., Doin M.-P., Vigny C., Nocquet J.-M.</div>
-          <div class="pub-journal">Journal of South American Earth Sciences, 123, 104198</div>
+          <div class="pub-journal">Journal of South American Earth Sciences</div>
           <div class="pub-links">
-            <a href="https://www.sciencedirect.com/science/article/pii/S0895981123000093" target="_blank" class="pub-link" style="background:var(--bluebg);color:var(--blue);">DOI ↗</a>
-            <a href="docs/Paper_2023a_JSAMES.pdf" class="pub-link" style="background:var(--bg2);color:var(--text2);">PDF</a>
+            <a href="https://www.sciencedirect.com/science/article/pii/S0895981123000093" target="_blank" class="pub-link pl-doi">DOI ↗</a>
+            <a href="docs/Paper_2023a_JSAMES.pdf" class="pub-link pl-pdf">PDF</a>
           </div>
         </div>
       </div>
@@ -486,10 +492,10 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
         <div class="pub-content">
           <div class="pub-title">Afterslip of the Mw8.3 2015 Illapel earthquake imaged through time-dependent inversion of GNSS data<span class="badge" style="background:var(--redbg);color:var(--red);">JGR-SE · IF 4.8</span></div>
           <div class="pub-authors">Tissandier R., Nocquet J.-M., Klein E., Vigny C., <strong>Ojeda J.</strong>, Ruiz S.</div>
-          <div class="pub-journal">Journal of Geophysical Research: Solid Earth, 128, e2022JB024778</div>
+          <div class="pub-journal">Journal of Geophysical Research: Solid Earth</div>
           <div class="pub-links">
-            <a href="https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2022JB024778" target="_blank" class="pub-link" style="background:var(--bluebg);color:var(--blue);">DOI ↗</a>
-            <a href="docs/Paper_2023_JGR.pdf" class="pub-link" style="background:var(--bg2);color:var(--text2);">PDF</a>
+            <a href="https://agupubs.onlinelibrary.wiley.com/doi/abs/10.1029/2022JB024778" target="_blank" class="pub-link pl-doi">DOI ↗</a>
+            <a href="docs/Paper_2023_JGR.pdf" class="pub-link pl-pdf">PDF</a>
           </div>
         </div>
       </div>
@@ -498,10 +504,10 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
         <div class="pub-content">
           <div class="pub-title">Stochastic strong ground motion simulation in the Santiago Metropolitan region for an Mw 7.8 intermediate-depth earthquake<span class="badge" style="background:var(--bg2);color:var(--text2);">JSAMES · IF 1.9</span></div>
           <div class="pub-authors">Flores C., <strong>Ojeda J.</strong>, Otarola C., Arriola S., Ruiz S.</div>
-          <div class="pub-journal">Journal of South American Earth Sciences, 130, 104501</div>
+          <div class="pub-journal">Journal of South American Earth Sciences</div>
           <div class="pub-links">
-            <a href="https://www.sciencedirect.com/science/article/pii/S0895981123003127" target="_blank" class="pub-link" style="background:var(--bluebg);color:var(--blue);">DOI ↗</a>
-            <a href="docs/Paper_2023c_JSAMES.pdf" class="pub-link" style="background:var(--bg2);color:var(--text2);">PDF</a>
+            <a href="https://www.sciencedirect.com/science/article/pii/S0895981123003127" target="_blank" class="pub-link pl-doi">DOI ↗</a>
+            <a href="docs/Paper_2023c_JSAMES.pdf" class="pub-link pl-pdf">PDF</a>
           </div>
         </div>
       </div>
@@ -510,10 +516,10 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
         <div class="pub-content">
           <div class="pub-title">Long-term Array Observation by Ocean Bottom Seismometers at the Chile Triple Junction<span class="badge" style="background:var(--bg2);color:var(--text2);">JSAMES · IF 1.9</span></div>
           <div class="pub-authors">Ito A., Shiobara H., Miller M., Sugioka H., <strong>Ojeda J.</strong>, Tassara C., Shinohara M., Kinoshita M., Iwamori H.</div>
-          <div class="pub-journal">Journal of South American Earth Sciences, 124, 104285</div>
+          <div class="pub-journal">Journal of South American Earth Sciences</div>
           <div class="pub-links">
-            <a href="https://www.sciencedirect.com/science/article/pii/S0895981123000962" target="_blank" class="pub-link" style="background:var(--bluebg);color:var(--blue);">DOI ↗</a>
-            <a href="docs/Paper_2023b_JSAMES.pdf" class="pub-link" style="background:var(--bg2);color:var(--text2);">PDF</a>
+            <a href="https://www.sciencedirect.com/science/article/pii/S0895981123000962" target="_blank" class="pub-link pl-doi">DOI ↗</a>
+            <a href="docs/Paper_2023b_JSAMES.pdf" class="pub-link pl-pdf">PDF</a>
           </div>
         </div>
       </div>
@@ -522,10 +528,10 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
         <div class="pub-content">
           <div class="pub-title">Hybrid Broadband Strong-Motion Simulation for the M6.5, 30 October 2016 Norcia, Italy Earthquake<span class="badge" style="background:var(--redbg);color:var(--red);">SDEE · IF 5.2</span></div>
           <div class="pub-authors"><strong>Ojeda J.</strong>, Akinci A., Tinti E., Arriola S., Ruiz S.</div>
-          <div class="pub-journal">Soil Dynamics and Earthquake Engineering, 149, 106866</div>
+          <div class="pub-journal">Soil Dynamics and Earthquake Engineering</div>
           <div class="pub-links">
-            <a href="https://www.sciencedirect.com/science/article/pii/S0267726121002888" target="_blank" class="pub-link" style="background:var(--bluebg);color:var(--blue);">DOI ↗</a>
-            <a href="docs/Paper_2021_SOILDYN.pdf" class="pub-link" style="background:var(--bg2);color:var(--text2);">PDF</a>
+            <a href="https://www.sciencedirect.com/science/article/pii/S0267726121002888" target="_blank" class="pub-link pl-doi">DOI ↗</a>
+            <a href="docs/Paper_2021_SOILDYN.pdf" class="pub-link pl-pdf">PDF</a>
           </div>
         </div>
       </div>
@@ -534,10 +540,10 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
         <div class="pub-content">
           <div class="pub-title">Seismic noise variability as an indicator of urban mobility during COVID-19 in Santiago, Chile<span class="badge" style="background:var(--bluebg);color:var(--blue);">SE · IF 3.0</span></div>
           <div class="pub-authors"><strong>Ojeda J.</strong>, Ruiz S.</div>
-          <div class="pub-journal">Solid Earth, 12, 1075–1085</div>
+          <div class="pub-journal">Solid Earth</div>
           <div class="pub-links">
-            <a href="https://se.copernicus.org/articles/12/1075/2021/se-12-1075-2021.html" target="_blank" class="pub-link" style="background:var(--bluebg);color:var(--blue);">DOI ↗</a>
-            <a href="docs/Paper_2021_SE.pdf" class="pub-link" style="background:var(--bg2);color:var(--text2);">PDF</a>
+            <a href="https://se.copernicus.org/articles/12/1075/2021/se-12-1075-2021.html" target="_blank" class="pub-link pl-doi">DOI ↗</a>
+            <a href="docs/Paper_2021_SE.pdf" class="pub-link pl-pdf">PDF</a>
           </div>
         </div>
       </div>
@@ -546,10 +552,10 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
         <div class="pub-content">
           <div class="pub-title">Global quieting of high-frequency seismic noise due to COVID-19 pandemic lockdown measures<span class="badge" style="background:var(--redbg);color:var(--red);">Science · IF 51.6</span></div>
           <div class="pub-authors">Lecocq T. et al. (76 authors, incl. <strong>Ojeda J.</strong>)</div>
-          <div class="pub-journal">Science, 369(6509), 1338–1343</div>
+          <div class="pub-journal">Science</div>
           <div class="pub-links">
-            <a href="https://science.sciencemag.org/content/early/2020/07/22/science.abd2438" target="_blank" class="pub-link" style="background:var(--bluebg);color:var(--blue);">DOI ↗</a>
-            <a href="docs/Paper_2020_Science.pdf" class="pub-link" style="background:var(--bg2);color:var(--text2);">PDF</a>
+            <a href="https://science.sciencemag.org/content/early/2020/07/22/science.abd2438" target="_blank" class="pub-link pl-doi">DOI ↗</a>
+            <a href="docs/Paper_2020_Science.pdf" class="pub-link pl-pdf">PDF</a>
           </div>
         </div>
       </div>
@@ -558,10 +564,10 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
         <div class="pub-content">
           <div class="pub-title">The 1960 May 21 Mw 8.1 Concepción earthquake: A deep megathrust foreshock that started the central-south Chilean seismic sequence<span class="badge" style="background:var(--bluebg);color:var(--blue);">SRL · IF 3.2</span></div>
           <div class="pub-authors"><strong>Ojeda J.</strong>, Ruiz S., del Campo F., Carvajal M.</div>
-          <div class="pub-journal">Seismological Research Letters, 91(3), 1617–1627</div>
+          <div class="pub-journal">Seismological Research Letters</div>
           <div class="pub-links">
-            <a href="https://pubs.geoscienceworld.org/ssa/srl/article/doi/10.1785/0220190143/583093" target="_blank" class="pub-link" style="background:var(--bluebg);color:var(--blue);">DOI ↗</a>
-            <a href="docs/Paper_2020_SRL.pdf" class="pub-link" style="background:var(--bg2);color:var(--text2);">PDF</a>
+            <a href="https://pubs.geoscienceworld.org/ssa/srl/article/doi/10.1785/0220190143/583093" target="_blank" class="pub-link pl-doi">DOI ↗</a>
+            <a href="docs/Paper_2020_SRL.pdf" class="pub-link pl-pdf">PDF</a>
           </div>
         </div>
       </div>
@@ -570,10 +576,10 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
         <div class="pub-content">
           <div class="pub-title">Stochastic strong motion simulation for the Mw 9.0 Tohoku-Oki 2011 mega-earthquake considering P, SV and SH amplification transfer functions<span class="badge" style="background:var(--bluebg);color:var(--blue);">BSSA · IF 3.1</span></div>
           <div class="pub-authors">Ruiz S.*, <strong>Ojeda J.*</strong>, Pastén C., Otarola C., Silva R. <em>(* equal contribution)</em></div>
-          <div class="pub-journal">Bulletin of the Seismological Society of America, 108(5A), 2333–2346</div>
+          <div class="pub-journal">Bulletin of the Seismological Society of America</div>
           <div class="pub-links">
-            <a href="https://pubs.geoscienceworld.org/ssa/bssa/article/108/5A/2333/548060" target="_blank" class="pub-link" style="background:var(--bluebg);color:var(--blue);">DOI ↗</a>
-            <a href="docs/Paper_2018_BSSA.pdf" class="pub-link" style="background:var(--bg2);color:var(--text2);">PDF</a>
+            <a href="https://pubs.geoscienceworld.org/ssa/bssa/article/108/5A/2333/548060" target="_blank" class="pub-link pl-doi">DOI ↗</a>
+            <a href="docs/Paper_2018_BSSA.pdf" class="pub-link pl-pdf">PDF</a>
           </div>
         </div>
       </div>
@@ -776,54 +782,31 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
 -->
 
 <!-- TECHNOLOGY TRANSFER & CONSULTING -->
-<section id="consulting">
+<section id="consulting" class="white-cards">
   <div class="section-inner reveal">
     <p class="section-label">Technology transfer & industry collaboration</p>
     <h2>Consulting & Technical Collaboration</h2>
 
-    <div class="visits-grid">
+    <div class="visits-grid consult-grid">
 
       <div class="fc">
-        <div class="vc-period">Since Aug 2025 · Current</div>
-        <div class="vc-inst">🇨🇱 Omega Servicios Geofísica — External Consultant</div>
+        <div class="vc-period">Since Nov 2021 · Current</div>
+        <div class="vc-inst">⚒️ Industry consulting — mining, geotechnics &amp; critical infrastructure</div>
         <div class="vc-topic">
-          Technical consulting for geophysical instrumentation acquisition and support in MASW processing (Multichannel Analysis of Surface Waves). Contact: A. Navarro-Aránguiz
+          Seismic hazard assessment (PSHA, deaggregation), design spectra and spectral matching, and simulation of synthetic ground motions for operational and maximum credible earthquake scenarios, applied to tailings dams and critical infrastructure. Support for geophysical instrumentation, MASW and ambient-noise site characterization.
         </div>
+        <div class="vc-with">Collaborations with Omega Servicios Geofísica (since 2025) · Hatch (2025) · mining-sector consultancies (2021–2022)</div>
       </div>
 
       <div class="fc">
         <div class="vc-period">Since May 2025 · Current</div>
-        <div class="vc-inst">🇨🇱 Colegio de Geofísicas y Geofísicos de Chile A.G. — Institutional service & leadership</div>
+        <div class="vc-inst">🇨🇱 Colegio de Geofísicas y Geofísicos de Chile A.G. — Institutional service &amp; leadership</div>
         <div class="vc-topic">
           Director of Seismology. Coordination of scientific activities, professional engagement, and technical discussions related to seismology and seismic hazards in Chile.
         </div>
       </div>
 
-      <!--
-      <div class="vc">
-        <div class="vc-period">Since Jun 2025 · Current</div>
-        <div class="vc-inst">🇨🇱 Codelco División El Teniente — External Collaborator</div>
-        <div class="vc-topic">
-          Technical collaboration on seismic hazard studies for the mining industry and development of joint student-oriented projects. Contacts: H. Schwarz &amp; S. Carrasco
-        </div>
-      </div>
-      -->
-      <div class="fc">
-        <div class="vc-period">Jan – Feb 2025</div>
-        <div class="vc-inst">🇨🇦 Hatch Consulting — Technical Assistance</div>
-        <div class="vc-topic">
-          Generation of design spectra using spectral matching techniques and applications to seismic design of tailings dams following intermediate-depth intraslab earthquakes. Experience also contributed to undergraduate thesis evaluation.
-        </div>
-      </div>
-
-      <div class="fc">
-        <div class="vc-period">Nov 2021 – Jan 2022</div>
-        <div class="vc-inst">🇨🇱 Mining Industry Consulting — Technical Assistance</div>
-        <div class="vc-topic">
-          Seismic deaggregation analysis, spectral matching, and simulation of synthetic ground motions for operational and maximum credible earthquake scenarios. Experience applied to undergraduate supervision and graduate thesis evaluation.
-        </div>
-      </div>
-
+      <!-- Previous separate boxes (Omega / Hatch / Mining / Codelco) were merged into the box above on request. -->
     </div>
   </div>
 </section>
@@ -834,19 +817,23 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
   <div class="section-inner reveal">
     <p class="section-label" style="color:rgba(255,255,255,.45);">Get in touch</p>
     <h2>Contact</h2>
+    <div class="contact-wrap">
     <div class="cg">
-      <div class="ci"><div class="ci-icon">✉️</div><div><div class="ci-label">Email</div><div class="ci-val">jojeda@udec.cl</div></div></div>
-      <div class="ci"><div class="ci-icon">📍</div><div><div class="ci-label">Location</div><div class="ci-val">Concepción, Chile</div></div></div>
-      <div class="ci"><div class="ci-icon">🏛️</div><div><div class="ci-label">Institution</div><div class="ci-val">Departamento de Ciencias de la Tierra, Facultad de Ciencias Químicas, Universidad de Concepción</div></div></div>
-     <!-- <div class="ci"><div class="ci-icon">📞</div><div><div class="ci-label">Phone</div><div class="ci-val">+569 756 92 686</div></div></div> -->
+      <div class="ci"><div class="ci-icon">🏛️</div><div><div class="ci-label">Institution</div><div class="ci-val">Department of Earth Sciences (DCT)<br><span class="ci-sub">Facultad de Ciencias Químicas (FCQ)<br>Universidad de Concepción (UdeC)</span></div></div></div>
+      <a class="ci ci-email" href="mailto:jojeda@udec.cl"><div class="ci-icon">✉️</div><div><div class="ci-label">Email</div><div class="ci-val">jojeda@udec.cl</div></div></a>
     </div>
     <div class="social-links">
-      <a href="https://investigadores.anid.cl/es/public_search/researcher?id=39718" target="_blank" class="social-link">Perfil de Investigador PDI ANID</a>
-      <a href="https://www.linkedin.com/in/javierojedav/" target="_blank" class="social-link">LinkedIn</a>
       <a href="https://github.com/javierojedav" target="_blank" class="social-link">GitHub</a>
-      <a href="https://geologia.udec.cl/dct/academicos/javier-ojeda-vargas" target="_blank" class="social-link">DCT Profile</a>
-      <a href="https://fcqudec.cl/nuestro-personal/javier-ojeda-vargas/" target="_blank" class="social-link">FCQ Profile</a>
-      <a href="https://postgrado.udec.cl/catalogo/academico/javier-alejandro-ojeda-vargas" target="_blank" class="social-link">Postgrado UDEC Profile</a>
+      <a href="https://www.linkedin.com/in/javierojedav/" target="_blank" class="social-link">LinkedIn</a>
+      <a href="https://investigadores.anid.cl/es/public_search/researcher?id=39718" target="_blank" class="social-link">Profile PDI ANID</a>
+      <a href="https://geologia.udec.cl/dct/academicos/javier-ojeda-vargas" target="_blank" class="social-link">Profile DCT</a>
+      <a href="https://fcqudec.cl/nuestro-personal/javier-ojeda-vargas/" target="_blank" class="social-link">Profile FCQ</a>
+      <a href="https://postgrado.udec.cl/catalogo/academico/javier-alejandro-ojeda-vargas" target="_blank" class="social-link">Profile Postgrado UdeC</a>
+    </div>
+    <figure class="contact-building">
+      <img src="assets/building.svg" alt="Illustration of the Earth Sciences building (Ciencias de la Tierra), Universidad de Concepción" width="420" height="270" loading="lazy">
+      <figcaption>Find me here: Ciencias de la Tierra building, UdeC campus</figcaption>
+    </figure>
     </div>
   </div>
 </section>
@@ -856,6 +843,7 @@ footer{background:var(--text);border-top:1px solid rgba(255,255,255,.07);padding
   <a href="https://javierojedav.github.io">javierojedav.github.io</a>
 </footer>
 
+<script src="assets/site.js"></script>
 <script>
 // Tab switcher
 function showPubs(type, btn) {
