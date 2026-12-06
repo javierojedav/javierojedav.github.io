@@ -1,0 +1,347 @@
+/* ==========================================================================
+   site.css — shared readability layer + overview charts
+   Loaded AFTER each page's own <style>, so it only overrides sizes/colours.
+   To go back to the old look, remove the <link href="assets/site.css"> line.
+   ========================================================================== */
+
+/* Slightly darker grey for dates, venues and other secondary text.
+   The old #9a9590 on white was ~2.8:1 contrast; this is ~4.7:1 (WCAG AA). */
+:root{--text3:#76716b;--viz-a:#1a1814;--viz-b:#b3aea6;}
+
+/* ---------- Text inside the item boxes (cards) ---------- */
+/* Publications (index) */
+.pub-item{padding:1.25rem 1.5rem;}
+.pub-year{font-size:.85rem;min-width:46px;}
+.pub-title{font-size:1.05rem;line-height:1.5;}
+.pub-authors{font-size:.94rem;line-height:1.55;}
+.pub-journal{font-size:.9rem;}
+.pub-link{font-size:.8rem;padding:3px 10px;}
+.badge{font-size:.76rem;}
+.pub-tab{font-size:.88rem;}
+
+/* Research areas, visits, consulting (index) */
+.rc h3{font-size:1.06rem;}
+.rc p{font-size:.95rem;}
+.vc-period,.fc-date{font-size:.8rem;}
+.vc-inst,.fc-title{font-size:1rem;}
+.vc-topic,.fc-place{font-size:.93rem;line-height:1.6;}
+.ti .date{font-size:.8rem;}
+.ti h3,.ti h4{font-size:1rem;}
+.ti p{font-size:.93rem;}
+.tag{font-size:.75rem;}
+
+/* Conference items */
+.conf-item{padding:1.15rem 1.4rem;}
+.conf-num{font-size:.8rem;min-width:36px;}
+.conf-authors{font-size:.93rem;line-height:1.55;}
+.conf-title{font-size:1.04rem;line-height:1.5;}
+.conf-meta{font-size:.9rem;}
+.conf-badges .badge,.badge-talk,.badge-poster,.badge-invited,.badge-link{font-size:.76rem;}
+.conf-link{font-size:.8rem;}
+.filter-btn{font-size:.86rem;}
+.search-box{font-size:.9rem;}
+.results-count,.year-count{font-size:.8rem;}
+.ac-item,.legend{font-size:.88rem;}
+
+/* Outreach */
+.proj-card h3{font-size:1.08rem;}
+.proj-card p{font-size:.95rem;}
+.proj-period{font-size:.8rem;}
+.proj-link{font-size:.88rem;}
+.news-title{font-size:1rem;line-height:1.5;}
+.news-src{font-size:.82rem;}
+.news-badge{font-size:.74rem;}
+.school-year{font-size:.8rem;}
+.school-title{font-size:1rem;}
+.school-where{font-size:.92rem;}
+.blog-title a{font-size:.98rem;}
+.blog-type{font-size:.8rem;}
+
+/* Teaching */
+.course-name{font-size:1.02rem;}
+.course-code,.course-year,.inst-period{font-size:.8rem;}
+.course-desc{font-size:.94rem;}
+.student-status{font-size:.76rem;}
+.student-name{font-size:1.06rem;}
+.student-degree{font-size:.92rem;}
+.student-thesis{font-size:.93rem;}
+.student-now{font-size:.88rem;}
+.role-tag{font-size:.75rem;}
+
+/* Header stat labels (white-on-dark, were very small and faint) */
+.ml,.ps-label,.hs-label{font-size:.78rem;}
+.ps-label,.hs-label{color:rgba(255,255,255,.62);}
+.ml{color:rgba(255,255,255,.62);}
+.metrics-note{color:rgba(255,255,255,.45);}
+
+/* ---------- Year charts (always visible, compact: wide and short) ---------- */
+.viz-panel{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1.3rem .5rem;margin:0 0 1.4rem;}
+.viz-head{display:flex;align-items:baseline;gap:1.2rem;flex-wrap:wrap;}
+.viz-title{font-weight:600;font-size:.95rem;}
+.viz-note{font-size:.8rem;color:var(--text3);}
+.viz-legend{display:inline-flex;gap:1rem;font-size:.84rem;color:var(--text2);}
+.viz-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.35rem;vertical-align:middle;}
+.viz-cols{display:flex;align-items:flex-end;gap:6px;height:92px;margin-top:.6rem;border-bottom:1px solid var(--border2);padding-bottom:0;}
+.viz-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;position:relative;text-decoration:none;}
+.viz-col.nolink{cursor:default;}
+.viz-stack{width:100%;max-width:56px;display:flex;flex-direction:column;gap:2px;}
+.viz-seg{display:block;min-height:2px;}
+.viz-stack .viz-seg:first-child{border-radius:4px 4px 0 0;}
+.viz-a{background:var(--viz-a);}
+.viz-b{background:var(--viz-b);}
+.viz-val{font-family:'DM Mono',monospace;font-size:.74rem;color:var(--text2);line-height:1.2;margin-bottom:.15rem;}
+.viz-lab{position:absolute;bottom:-1.35rem;font-family:'DM Mono',monospace;font-size:.72rem;color:var(--text3);white-space:nowrap;}
+a.viz-col:hover .viz-stack{opacity:.75;}
+a.viz-col:hover .viz-lab{color:var(--red);}
+.viz-table{margin-top:1.7rem;font-size:.84rem;color:var(--text2);}
+.viz-table summary{cursor:pointer;color:var(--text3);font-size:.8rem;}
+.viz-table table{border-collapse:collapse;margin:.4rem 0 .4rem;}
+.viz-table th,.viz-table td{padding:.15rem .9rem .15rem 0;text-align:left;border-bottom:1px solid var(--border);font-weight:400;}
+.viz-table th{color:var(--text3);}
+.year-group,.year-block{scroll-margin-top:80px;}
+@media(max-width:700px){.viz-lab{font-size:.6rem;}.viz-cols{gap:3px;}}
+
+/* ---------- Publications: cards coloured by journal quartile ---------- */
+:root{--q1:#c0392b;--q1bg:#fdf0ef;--q2:#2a7ab0;--q2bg:#ebf3f9;--q3:#b3aea6;--q3bg:#f1efea;}
+.pub-summary{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap;margin:0 0 1rem;}
+.pub-kpi{display:flex;align-items:baseline;gap:.4rem;}
+.pub-kpi b{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.9rem;line-height:1;}
+.pub-kpi span{font-size:.86rem;color:var(--text2);}
+.pub-qfilter{display:flex;gap:.4rem;flex-wrap:wrap;margin-left:auto;}
+.qchip{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .85rem;border-radius:100px;border:1.5px solid var(--border2);background:transparent;font:500 .84rem 'Outfit',sans-serif;color:var(--text2);cursor:pointer;}
+.qchip i{width:9px;height:9px;border-radius:2px;display:inline-block;}
+.qchip .qn{font-family:'DM Mono',monospace;font-size:.76rem;color:var(--text3);}
+.qc1 i{background:var(--q1);} .qc2 i{background:var(--q2);} .qc3 i{background:var(--q3);}
+.qchip.active{background:var(--text);color:#fff;border-color:var(--text);}
+.qchip.active .qn{color:rgba(255,255,255,.7);}
+.pub-item{position:relative;border-left:4px solid var(--q3);align-items:stretch;}
+.pub-item.q1{border-left-color:var(--q1);}
+.pub-item.q2{border-left-color:var(--q2);}
+.pub-item.q3{border-left-color:var(--q3);}
+.pub-item.hidden,.news-item.hidden{display:none;}
+.pub-badge-src{display:none !important;}
+.pub-title-link{color:var(--text);text-decoration:none;}
+.pub-title-link:hover{color:var(--red);text-decoration:underline;text-underline-offset:3px;}
+.pub-tags{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.45rem;}
+.pub-tag{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:4px;background:var(--bg2);color:var(--text2);}
+.pub-if{flex-shrink:0;width:74px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.5rem 0;background:var(--q3bg);color:var(--text);align-self:flex-start;}
+.q1 .pub-if{background:var(--q1bg);} .q2 .pub-if{background:var(--q2bg);}
+.pub-if-k{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--text3);letter-spacing:.1em;}
+.pub-if-v{font-family:'DM Serif Display',serif;font-size:1.55rem;line-height:1.05;}
+.pub-if-q{font-family:'DM Mono',monospace;font-size:.74rem;font-weight:500;margin-top:.1rem;color:var(--text2);}
+.q1 .pub-if-q{color:var(--q1);} .q2 .pub-if-q{color:var(--q2);}
+
+/* ---------- Outreach news: two-column cards with a category label ---------- */
+:root{--c-press:#257de0;--c-media:#f47230;--c-social:#00b894;--c-award:#f2a600;--c-field:#ee7fac;}
+.news-filter{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1.6rem;}
+.nchip{display:inline-flex;align-items:center;gap:.4rem;padding:.32rem .9rem;border-radius:100px;border:1.5px solid var(--border2);background:transparent;font:500 .86rem 'Outfit',sans-serif;color:var(--text2);cursor:pointer;}
+.nchip span{font-family:'DM Mono',monospace;font-size:.76rem;color:var(--text3);}
+.nchip i{width:9px;height:9px;border-radius:50%;display:inline-block;background:var(--cc);}
+.nchip.active{background:var(--text);color:#fff;border-color:var(--text);}
+.nchip.active span{color:rgba(255,255,255,.7);}
+.cat-press{--cc:var(--c-press);} .cat-media{--cc:var(--c-media);} .cat-social{--cc:var(--c-social);} .cat-award{--cc:var(--c-award);} .cat-field{--cc:var(--c-field);}
+#media .news-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:.7rem;}
+#media .news-item{border-left:3px solid var(--cc,var(--border2));padding:1rem 1.2rem;height:100%;}
+.news-cat{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);margin-bottom:.25rem;}
+.news-cat::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cc);margin-right:.45rem;vertical-align:middle;}
+@media(max-width:700px){#media .news-list{grid-template-columns:1fr;}}
+
+/* Header stats row (used on Communications and Outreach) */
+.page-stats{display:flex;gap:2.5rem;margin-top:2rem;flex-wrap:wrap;}
+.ps-item{text-align:center;}
+.ps-val{font-family:'DM Serif Display',serif;font-size:1.8rem;color:#fff;line-height:1;}
+.ps-label{letter-spacing:.08em;text-transform:uppercase;margin-top:.25rem;}
+.ps-label a,.ml a{border-bottom:1px dotted rgba(255,255,255,.35);}
+.ps-label a:hover,.ml a:hover{color:#fff;}
+
+/* ======================= Round 3 ======================= */
+/* Bigger menu */
+nav{height:68px;}
+.nav-brand{font-size:1.3rem;}
+.nav-links{gap:1.6rem;}
+.nav-links a{font-size:1rem;font-weight:500;color:var(--text);}
+
+/* Hero buttons wrap nicely */
+.hero-cta .btn{font-size:.92rem;}
+
+/* Publications: compact cards (year beside the journal, labels beside DOI/PDF) */
+.pub-item.pub-compact{padding:1rem 1.2rem 1rem 1.3rem;gap:1rem;}
+.pub-compact .pub-year{display:none;}
+.pub-compact .pub-title{margin-bottom:.15rem;}
+.pub-compact .pub-authors{margin-bottom:.15rem;}
+.pub-jyear{font-style:normal;font-family:'DM Mono',monospace;font-size:.85rem;color:var(--text2);}
+.pub-compact .pub-links{margin-top:.45rem;align-items:center;}
+.pub-tag{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.03em;padding:3px 9px;border-radius:4px;background:var(--bg2);color:var(--text2);}
+.pub-if{width:68px;padding:.4rem 0;}
+
+/* Consulting merged box */
+.vc-with{font-size:.86rem;color:var(--text3);margin-top:.6rem;}
+
+/* Contact: larger, clearer */
+.contact-section .cg{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;}
+.contact-section .ci{padding:1.2rem 1.3rem;align-items:center;gap:.9rem;}
+.contact-section .ci-icon{font-size:1.5rem;}
+.contact-section .ci-label{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);}
+.contact-section .ci-val{font-size:1.12rem;line-height:1.4;}
+.ci-sub{font-size:.88rem;color:rgba(255,255,255,.65);}
+a.ci-email{transition:background .2s;}
+a.ci-email:hover{background:rgba(255,255,255,.12);}
+a.ci-email .ci-val{text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4);}
+.social-link{font-size:.92rem;padding:.55rem 1.1rem;}
+
+/* Teaching: two course boxes per line */
+.course-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;}
+.two-col .course-list{grid-template-columns:1fr;}
+
+/* Outreach: projects 3 per line; blog posts and school visits 2 per line */
+.projects-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+#schools .school-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+.blog-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;}
+.nb-other{background:var(--bg2);color:var(--text3);font-style:normal;}
+
+/* Tablets */
+@media(max-width:980px){
+  .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  #media .news-list{grid-template-columns:1fr;}
+}
+/* Phones */
+@media(max-width:700px){
+  nav{height:auto;flex-wrap:wrap;padding:.6rem 1rem;row-gap:.3rem;}
+  .nav-links{gap:.2rem 1.1rem;}
+  .nav-links a{font-size:.95rem;}
+  .course-list,.projects-grid,#schools .school-grid,.blog-list{grid-template-columns:1fr;}
+  .pub-if{width:56px;}
+  .pub-if-v{font-size:1.15rem;}
+  .pub-qfilter{margin-left:0;}
+  .hero-photo{width:220px;height:220px;}
+  .controls .search-box{margin-left:0;width:100%;min-width:0;}
+  .page-stats,.header-stats{gap:1.4rem;}
+  .metrics-inner{grid-template-columns:repeat(2,1fr);}
+  .ms{border-left:none;}
+  .contact-section .ci-val{font-size:1rem;}
+  .viz-lab{font-size:.58rem;}
+}
+.course-list .course-year{white-space:normal;max-width:8.5rem;text-align:right;line-height:1.4;}
+@media(max-width:700px){.acronyms{gap:.3rem 1rem;padding:1rem 1.1rem;}.ac-item{font-size:.82rem;}}
+
+/* ======================= Round 4 ======================= */
+/* Menu: Short CV and Contact */
+.nav-links a.nav-cv,.nav-links a.nav-contact{padding:.3rem .9rem;border-radius:100px;}
+.nav-links a.nav-cv{border:1.5px solid var(--border2);}
+.nav-links a.nav-contact{background:var(--text);color:#fff;}
+.nav-links a.nav-contact:hover{background:var(--red);color:#fff;}
+.nav-links{align-items:center;}
+
+/* Photo closer to the text */
+.hero{grid-template-columns:minmax(0,600px) auto;justify-content:center;gap:3rem;}
+@media(max-width:800px){.hero{grid-template-columns:1fr;justify-content:stretch;}}
+
+/* Research areas and consulting: black boxes */
+.dark-cards .rc,.dark-cards .fc{background:var(--text);border-color:var(--text);color:#fff;}
+.dark-cards .rc h3,.dark-cards .vc-inst{color:#fff;}
+.dark-cards .rc p,.dark-cards .vc-topic{color:rgba(255,255,255,.78);}
+.dark-cards .vc-period,.dark-cards .vc-with{color:rgba(255,255,255,.6);}
+.dark-cards .fc{border-left-color:var(--red);}
+/* Publications: white section */
+#publications.alt-bg{background:var(--bg3);}
+#publications .pub-item{border-top:1px solid var(--border2);border-right:1px solid var(--border2);border-bottom:1px solid var(--border2);}
+#publications .viz-panel{background:var(--bg);}
+/* Consulting: two boxes side by side */
+.consult-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+@media(max-width:700px){.consult-grid{grid-template-columns:1fr;}}
+
+/* Publications: journal and year in the same style; 5-year IF tile */
+.pub-journal{font-size:.9rem;}
+.pub-if{width:76px;}
+.pub-if-k{font-size:.62rem;letter-spacing:.04em;white-space:nowrap;}
+
+/* Contact: two smaller boxes; white profile buttons */
+.contact-section .cg{grid-template-columns:repeat(2,minmax(0,360px));gap:.8rem;}
+.contact-section .ci{padding:.9rem 1.1rem;}
+.contact-section .ci-val{font-size:1.02rem;}
+.social-links{gap:.55rem;}
+.social-link{background:#fff;color:var(--text);border:1px solid #fff;font-weight:500;}
+.social-link:hover{background:var(--bg2);color:var(--text);border-color:var(--bg2);}
+@media(max-width:700px){.contact-section .cg{grid-template-columns:1fr;}}
+
+/* Communications: dark abstract button; TALK / POSTER tile on the right */
+.badge-link,.conf-badges .badge-link{background:var(--text);color:#fff;}
+.badge-link:hover{background:#3a3631;}
+.conf-type{flex-shrink:0;align-self:flex-start;min-width:72px;text-align:center;font-family:'DM Mono',monospace;font-size:.76rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:.45rem .6rem;border-radius:8px;}
+.t-talk{background:var(--redbg);color:var(--red);}
+.t-poster{background:var(--bluebg);color:var(--blue);}
+.t-invited{background:var(--goldbg);color:var(--gold);}
+@media(max-width:700px){.conf-type{min-width:0;font-size:.66rem;padding:.3rem .45rem;}.conf-item{gap:.7rem;}}
+
+/* Outreach: EGU blog — title only, date tile on the right */
+.blog-item{align-items:center;}
+.blog-dot{margin-top:0;}
+.blog-date{flex-shrink:0;font-family:'DM Mono',monospace;font-size:.76rem;color:var(--text2);background:var(--bg2);padding:.3rem .65rem;border-radius:6px;white-space:nowrap;}
+.dark-cards .rc.priority{border-left-color:var(--red);}
+.dark-cards .rc.priority2{border-left-color:#2fa58c;}
+.dark-cards .rc.priority3{border-left-color:#4f8fc4;}
+.hero{gap:2.2rem;}
+/* Menu on tablets and phones: brand on top, links in one row that scrolls sideways if needed */
+@media(max-width:1000px){
+  nav{height:auto;flex-wrap:wrap;padding:.55rem 1.2rem;row-gap:.35rem;}
+  .nav-links{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:1.1rem;padding-bottom:.15rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+  .nav-links::-webkit-scrollbar{display:none;}
+  .nav-links li{flex-shrink:0;}
+  .nav-links a{font-size:.95rem;white-space:nowrap;}
+}
+@media(max-width:600px){
+  .nav-links{flex-wrap:wrap;overflow:visible;gap:.3rem .95rem;}
+  .nav-links a{font-size:.92rem;}
+  .nav-links a.nav-cv,.nav-links a.nav-contact{padding:.15rem .7rem;}
+}
+
+/* ======================= Round 5 ======================= */
+/* Flags drawn as images (work on Windows too) */
+img.flag{display:inline-block;width:1.25em;height:auto;vertical-align:-0.15em;margin-right:.3em;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);}
+
+/* Publications: 5-yr IF and quartile as boxes beside DOI / PDF */
+.pub-if{display:none;}
+.pub-ifbox{font-weight:500;}
+.pub-qbox{font-weight:500;}
+.qb1{background:var(--q1bg);color:var(--q1);}
+.qb2{background:var(--q2bg);color:var(--q2);}
+.qb3{background:var(--q3bg);color:var(--text2);}
+
+/* Hero seismogram */
+header{position:relative;}
+.seismo{--pad:2rem;position:relative;max-width:1100px;margin:-2.2rem auto 0;padding:0 2rem 1.6rem;height:130px;}
+.seismo svg{width:100%;height:110px;display:block;overflow:visible;}
+.seismo polyline{fill:none;stroke:var(--text);stroke-width:1.1;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.85;}
+.seismo.draw polyline{transition:stroke-dashoffset 3.2s cubic-bezier(.3,.1,.3,1);}
+.seismo::before{content:'';position:absolute;left:2rem;right:2rem;top:55px;border-top:1px dashed var(--border2);}
+.seismo-lab{position:absolute;top:-2px;transform:translateX(-50%);font-family:'DM Mono',monospace;font-size:.72rem;color:var(--red);}
+.seismo-lab::after{content:'';position:absolute;left:50%;top:1.1rem;height:92px;border-left:1px solid var(--red);opacity:.35;}
+.seismo-meta{position:absolute;left:2rem;right:2rem;bottom:-.4rem;text-align:right;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.08em;color:var(--text3);}
+@media(max-width:800px){.seismo{--pad:1.2rem;margin-top:-1rem;padding:0 1.2rem 1.4rem;height:100px;}.seismo svg{height:80px;}.seismo::before{left:1.2rem;right:1.2rem;top:40px;}.seismo-lab::after{height:66px;}.seismo-meta{left:1.2rem;right:1.2rem;bottom:-.9rem;font-size:.6rem;line-height:1.5;}}
+
+/* Small lift on boxes for a livelier feel */
+.rc,.vc,.fc,.pub-item,.conf-item,.news-item,.course-item,.student-card,.blog-item,.school-card,.proj-card{transition:transform .2s ease,box-shadow .2s ease;}
+@media(hover:hover){.rc:hover,.vc:hover,.fc:hover,.proj-card:hover,.student-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.08);}}
+@media(prefers-reduced-motion:reduce){*{transition:none !important;}}
+
+/* ---------- Round 6 ---------- */
+/* Publication links: DOI black, PDF / Dataset gray; quartile and IF share the quartile colour */
+.pub-link.pl-doi{background:var(--text);color:#fff;}
+.pub-link.pl-pdf{background:#8a857d;color:#fff;}
+.seismo{margin-bottom:1rem;}
+.seismo-meta{letter-spacing:.04em;}
+
+/* Contact: cards sized to their content, buttons stacked, building illustration */
+.contact-wrap{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);gap:1.6rem 2.2rem;align-items:start;}
+.contact-section .cg{display:flex;flex-direction:column;align-items:flex-start;gap:.8rem;margin:0;}
+.contact-section .ci{width:auto;}
+.contact-wrap .social-links{display:flex;flex-direction:column;align-items:stretch;gap:.5rem;}
+.contact-wrap .social-link{justify-content:flex-start;}
+.contact-building{margin:0;justify-self:end;width:100%;max-width:430px;text-align:center;}
+.contact-building img{width:100%;height:auto;display:block;transform-origin:50% 100%;}
+.contact-building figcaption{margin-top:.6rem;font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.04em;color:rgba(255,255,255,.55);}
+@keyframes quake{0%,100%{transform:translateX(0) rotate(0)}15%{transform:translateX(-3px) rotate(-.4deg)}30%{transform:translateX(3px) rotate(.4deg)}45%{transform:translateX(-2px) rotate(-.25deg)}60%{transform:translateX(2px) rotate(.25deg)}80%{transform:translateX(-1px)}}
+@media(hover:hover){.contact-building:hover img{animation:quake .7s ease-in-out 2;}}
+@media(prefers-reduced-motion:reduce){.contact-building:hover img{animation:none;}}
+@media(max-width:1000px){.contact-wrap{grid-template-columns:max-content minmax(0,1fr);}.contact-wrap .social-links{max-width:300px;}.contact-building{grid-column:1/-1;justify-self:center;max-width:380px;}}
+@media(max-width:600px){.contact-wrap{grid-template-columns:1fr;}.contact-wrap .social-links{max-width:none;}.contact-section .cg{align-items:stretch;}.contact-building{max-width:320px;}}
